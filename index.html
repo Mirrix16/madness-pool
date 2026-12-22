@@ -3,87 +3,193 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>March Madness ATS Ownership Pool</title>
+  <title>NFL Playoffs ATS Ownership Test</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
       max-width: 1100px;
       margin: 0 auto;
       padding: 20px;
-      background: #f5f5f5;
-      color: #222;
+      background: #f4f6f8;
+      color: #1a1a1a;
     }
-    h1 { text-align: center; margin-bottom: 8px; }
-    .subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+    h1 { text-align: center; margin-bottom: 6px; }
+    .subtitle { text-align: center; color: #555; margin-bottom: 20px; }
+    .badge {
+      display: inline-block;
+      background: #1e3a5f;
+      color: white;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .note {
+      background: #e8f4fd;
+      border-left: 4px solid #1e88e5;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
     .owners {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
       margin-bottom: 40px;
     }
     .owner-card {
       background: white;
       border-radius: 10px;
-      padding: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border-top: 5px solid #ccc;
     }
     .owner-name {
       font-weight: 700;
-      font-size: 1.1rem;
-      margin-bottom: 6px;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
     }
-    .team {
+    .team-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f0f0;
       font-size: 0.95rem;
-      padding: 3px 0;
     }
-    .note {
-      background: #fff3cd;
-      border: 1px solid #ffecb5;
-      padding: 12px 16px;
-      border-radius: 8px;
-      margin-bottom: 30px;
+    .team-row:last-child {
+      border-bottom: none;
     }
+    .conf {
+      font-size: 0.8rem;
+      color: #666;
+      font-weight: 600;
+      min-width: 40px;
+    }
+    .seed {
+      color: #888;
+      font-size: 0.85rem;
+    }
+    h2 { margin-top: 8px; }
     footer {
       text-align: center;
-      color: #888;
+      color: #777;
       font-size: 0.9rem;
       margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
     }
   </style>
 </head>
 <body>
-  <h1>March Madness ATS Ownership Pool</h1>
-  <p class="subtitle">16 owners • 1 team per region • Games decided against the spread</p>
+  <div style="text-align:center;">
+    <span class="badge">TEST RUN • NFL PLAYOFFS</span>
+  </div>
+  <h1>NFL Playoffs ATS Ownership Pool</h1>
+  <p class="subtitle">7 owners • 1 AFC + 1 NFC team each • Games decided against the spread</p>
 
   <div class="note">
-    <strong>Status:</strong> Site is live. Team assignments and live bracket coming soon (after Selection Sunday).
+    <strong>Test rules:</strong><br>
+    Each owner is randomly assigned one AFC team and one NFC team. 
+    Every playoff game is decided against the spread. 
+    The owner of the Super Bowl champion (the team that survives the entire ATS path) wins the test pool.<br><br>
+    This mirrors the March Madness format (one team per “region/conference”). 
+    Spreads will be locked from a public consensus source before each round.
   </div>
 
-  <h2>Owners</h2>
-  <div class="owners" id="owners">
-    <!-- Placeholder cards – we will replace these with real owners later -->
-    <div class="owner-card">
-      <div class="owner-name">Owner 1</div>
-      <div class="team">East: TBD</div>
-      <div class="team">West: TBD</div>
-      <div class="team">South: TBD</div>
-      <div class="team">Midwest: TBD</div>
+  <h2>Owners & Teams</h2>
+  <p style="color:#666; margin-bottom:18px;">
+    Current projected field (as of Dec 22). We can re-draw if the final 14 teams change.
+  </p>
+
+  <div class="owners">
+
+    <div class="owner-card" style="border-top-color:#c8102e;">
+      <div class="owner-name">Alex</div>
+      <div class="team-row">
+        <span><span class="conf">AFC</span> Buffalo Bills <span class="seed">(1)</span></span>
+      </div>
+      <div class="team-row">
+        <span><span class="conf">NFC</span> Seattle Seahawks <span class="seed">(7)</span></span>
+      </div>
     </div>
-    <div class="owner-card">
-      <div class="owner-name">Owner 2</div>
-      <div class="team">East: TBD</div>
-      <div class="team">West: TBD</div>
-      <div class="team">South: TBD</div>
-      <div class="team">Midwest: TBD</div>
+
+    <div class="owner-card" style="border-top-color:#002244;">
+      <div class="owner-name">Jordan</div>
+      <div class="team-row">
+        <span><span class="conf">AFC</span> Denver Broncos <span class="seed">(2)</span></span>
+      </div>
+      <div class="team-row">
+        <span><span class="conf">NFC</span> Minnesota Vikings <span class="seed">(6)</span></span>
+      </div>
     </div>
-    <!-- Add more placeholder cards as needed -->
+
+    <div class="owner-card" style="border-top-color:#006778;">
+      <div class="owner-name">Taylor</div>
+      <div class="team-row">
+        <span><span class="conf">AFC</span> Jacksonville Jaguars <span class="seed">(3)</span></span>
+      </div>
+      <div class="team-row">
+        <span><span class="conf">NFC</span> Detroit Lions <span class="seed">(5)</span></span>
+      </div>
+    </div>
+
+    <div class="owner-card" style="border-top-color:#fb4f14;">
+      <div class="owner-name">Casey</div>
+      <div class="team-row">
+        <span><span class="conf">AFC</span> Cincinnati Bengals <span class="seed">(4)</span></span>
+      </div>
+      <div class="team-row">
+        <span><span class="conf">NFC</span> Carolina Panthers <span class="seed">(4)</span></span>
+      </div>
+    </div>
+
+    <div class="owner-card" style="border-top-color:#e31837;">
+      <div class="owner-name">Morgan</div>
+      <div class="team-row">
+        <span><span class="conf">AFC</span> Kansas City Chiefs <span class="seed">(5)</span></span>
+      </div>
+      <div class="team-row">
+        <span><span class="conf">NFC</span> New York Giants <span class="seed">(3)</span></span>
+      </div>
+    </div>
+
+    <div class="owner-card" style="border-top-color:#ffb612;">
+      <div class="owner-name">Riley</div>
+      <div class="team-row">
+        <span><span class="conf">AFC</span> Pittsburgh Steelers <span class="seed">(6)</span></span>
+      </div>
+      <div class="team-row">
+        <span><span class="conf">NFC</span> Chicago Bears <span class="seed">(2)</span></span>
+      </div>
+    </div>
+
+    <div class="owner-card" style="border-top-color:#69be28;">
+      <div class="owner-name">Quinn</div>
+      <div class="team-row">
+        <span><span class="conf">AFC</span> New England Patriots <span class="seed">(7)</span></span>
+      </div>
+      <div class="team-row">
+        <span><span class="conf">NFC</span> San Francisco 49ers <span class="seed">(1)</span></span>
+      </div>
+    </div>
+
   </div>
 
-  <h2>Current Bracket</h2>
-  <p style="color:#666;">Full interactive bracket will appear here once the field is set and games begin.</p>
+  <h2>Current Round & Spreads</h2>
+  <p style="color:#666;">
+    Wild Card spreads will be added here once the final field is set and lines are posted. 
+    We’ll lock a public consensus number for each game.
+  </p>
+
+  <h2>Live Bracket</h2>
+  <p style="color:#666;">
+    Visual bracket with owner colors coming next so everyone can track which teams are still alive.
+  </p>
 
   <footer>
-    Updated manually after each round • Spreads taken from public consensus (Action Network / Covers)
+    Test run for the March Madness ATS Ownership Pool<br>
+    7 owners • 1 AFC + 1 NFC team each • Spreads from public consensus
   </footer>
 </body>
 </html>
