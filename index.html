@@ -75,7 +75,7 @@
       margin-bottom: 30px;
     }
     .conference {
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
     .conference h3 {
       margin: 0 0 16px 0;
@@ -83,17 +83,35 @@
       border-bottom: 2px solid #eee;
     }
     .matchup {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .matchup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .spread {
+      background: #1e3a5f;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .teams {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       gap: 10px;
       align-items: center;
-      background: #f8f9fa;
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 10px;
     }
     .team-box {
-      padding: 8px 12px;
+      padding: 10px 12px;
       border-radius: 6px;
       background: white;
       border: 1px solid #ddd;
@@ -103,7 +121,7 @@
       display: block;
       font-size: 0.8rem;
       color: #666;
-      margin-top: 2px;
+      margin-top: 3px;
     }
     .vs {
       font-weight: 700;
@@ -112,12 +130,11 @@
     }
     .bye-box {
       background: #e8f5e9;
-      border-color: #a5d6a7;
+      border: 1px solid #a5d6a7;
       text-align: center;
-      grid-column: 1 / -1;
-      padding: 12px;
+      padding: 14px;
       border-radius: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       font-weight: 600;
     }
     .later-rounds {
@@ -144,8 +161,8 @@
     }
     @media (max-width: 600px) {
       .later-rounds { grid-template-columns: 1fr; }
-      .matchup { grid-template-columns: 1fr; text-align: center; }
-      .vs { margin: 6px 0; }
+      .teams { grid-template-columns: 1fr; text-align: center; }
+      .vs { margin: 8px 0; }
     }
   </style>
 </head>
@@ -158,7 +175,8 @@
 
   <div class="note">
     <strong>Test rules:</strong> Each owner has one AFC and one NFC team. 
-    Every game is decided against the spread. The owner of the Super Bowl winner (ATS path) wins the test pool.
+    Every game is decided against the spread. The owner of the Super Bowl winner (ATS path) wins the test pool.<br><br>
+    <strong>Sample spreads</strong> below are realistic placeholders. In the real version we will lock official consensus numbers before each round.
   </div>
 
   <h2>Owners & Teams</h2>
@@ -200,11 +218,10 @@
     </div>
   </div>
 
-  <!-- SAMPLE BRACKET -->
-  <h2>Sample Bracket — Wild Card Round</h2>
+  <!-- BRACKET WITH SAMPLE SPREADS -->
+  <h2>Wild Card Round — Sample Spreads</h2>
   <p style="color:#666; margin-bottom:16px;">
-    Using current projected seeds. Owner name appears under each team. 
-    (This is a static sample — later we’ll make winners advance automatically.)
+    Sample spreads are shown in the dark blue pills. These are placeholders only.
   </p>
 
   <div class="bracket-section">
@@ -217,38 +234,56 @@
       </div>
 
       <div class="matchup">
-        <div class="team-box">
-          Denver Broncos (2)
-          <span class="owner">Jordan</span>
+        <div class="matchup-header">
+          <span>Wild Card</span>
+          <span class="spread">DEN -6.5</span>
         </div>
-        <div class="vs">vs</div>
-        <div class="team-box">
-          New England Patriots (7)
-          <span class="owner">Quinn</span>
-        </div>
-      </div>
-
-      <div class="matchup">
-        <div class="team-box">
-          Jacksonville Jaguars (3)
-          <span class="owner">Taylor</span>
-        </div>
-        <div class="vs">vs</div>
-        <div class="team-box">
-          Pittsburgh Steelers (6)
-          <span class="owner">Riley</span>
+        <div class="teams">
+          <div class="team-box">
+            Denver Broncos (2)
+            <span class="owner">Jordan</span>
+          </div>
+          <div class="vs">vs</div>
+          <div class="team-box">
+            New England Patriots (7)
+            <span class="owner">Quinn</span>
+          </div>
         </div>
       </div>
 
       <div class="matchup">
-        <div class="team-box">
-          Cincinnati Bengals (4)
-          <span class="owner">Casey</span>
+        <div class="matchup-header">
+          <span>Wild Card</span>
+          <span class="spread">JAX -3</span>
         </div>
-        <div class="vs">vs</div>
-        <div class="team-box">
-          Kansas City Chiefs (5)
-          <span class="owner">Morgan</span>
+        <div class="teams">
+          <div class="team-box">
+            Jacksonville Jaguars (3)
+            <span class="owner">Taylor</span>
+          </div>
+          <div class="vs">vs</div>
+          <div class="team-box">
+            Pittsburgh Steelers (6)
+            <span class="owner">Riley</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="matchup">
+        <div class="matchup-header">
+          <span>Wild Card</span>
+          <span class="spread">KC -1.5</span>
+        </div>
+        <div class="teams">
+          <div class="team-box">
+            Cincinnati Bengals (4)
+            <span class="owner">Casey</span>
+          </div>
+          <div class="vs">vs</div>
+          <div class="team-box">
+            Kansas City Chiefs (5)
+            <span class="owner">Morgan</span>
+          </div>
         </div>
       </div>
     </div>
@@ -262,63 +297,74 @@
       </div>
 
       <div class="matchup">
-        <div class="team-box">
-          Chicago Bears (2)
-          <span class="owner">Riley</span>
+        <div class="matchup-header">
+          <span>Wild Card</span>
+          <span class="spread">CHI -4.5</span>
         </div>
-        <div class="vs">vs</div>
-        <div class="team-box">
-          Seattle Seahawks (7)
-          <span class="owner">Alex</span>
-        </div>
-      </div>
-
-      <div class="matchup">
-        <div class="team-box">
-          New York Giants (3)
-          <span class="owner">Morgan</span>
-        </div>
-        <div class="vs">vs</div>
-        <div class="team-box">
-          Minnesota Vikings (6)
-          <span class="owner">Jordan</span>
+        <div class="teams">
+          <div class="team-box">
+            Chicago Bears (2)
+            <span class="owner">Riley</span>
+          </div>
+          <div class="vs">vs</div>
+          <div class="team-box">
+            Seattle Seahawks (7)
+            <span class="owner">Alex</span>
+          </div>
         </div>
       </div>
 
       <div class="matchup">
-        <div class="team-box">
-          Carolina Panthers (4)
-          <span class="owner">Casey</span>
+        <div class="matchup-header">
+          <span>Wild Card</span>
+          <span class="spread">MIN -2.5</span>
         </div>
-        <div class="vs">vs</div>
-        <div class="team-box">
-          Detroit Lions (5)
-          <span class="owner">Taylor</span>
+        <div class="teams">
+          <div class="team-box">
+            New York Giants (3)
+            <span class="owner">Morgan</span>
+          </div>
+          <div class="vs">vs</div>
+          <div class="team-box">
+            Minnesota Vikings (6)
+            <span class="owner">Jordan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="matchup">
+        <div class="matchup-header">
+          <span>Wild Card</span>
+          <span class="spread">DET -3.5</span>
+        </div>
+        <div class="teams">
+          <div class="team-box">
+            Carolina Panthers (4)
+            <span class="owner">Casey</span>
+          </div>
+          <div class="vs">vs</div>
+          <div class="team-box">
+            Detroit Lions (5)
+            <span class="owner">Taylor</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Later rounds placeholder -->
     <div class="later-rounds">
       <div class="round-box">
         <strong>Divisional Round</strong><br>
-        Winners advance here
+        Winners + #1 seeds advance here
       </div>
       <div class="round-box">
-        <strong>Conference Championships</strong><br>
-        + Super Bowl
+        <strong>Conference Championships + Super Bowl</strong>
       </div>
     </div>
   </div>
 
-  <h2>Spreads</h2>
-  <p style="color:#666;">
-    Official against-the-spread numbers for each game will be locked in from a public consensus source and listed here before the games begin.
-  </p>
-
   <footer>
     Test run for the March Madness ATS Ownership Pool<br>
-    7 owners • 1 AFC + 1 NFC team each • Updated after each round
+    Sample spreads only • Real consensus lines will be locked before each round
   </footer>
 </body>
 </html>
