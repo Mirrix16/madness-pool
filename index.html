@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NFL Playoffs ATS Ownership Test</title>
+  <title>NFL Playoffs ATS Ownership Pool</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
@@ -51,8 +51,6 @@
       margin-bottom: 12px;
     }
     .team-row {
-      display: flex;
-      justify-content: space-between;
       padding: 5px 0;
       border-bottom: 1px solid #f0f0f0;
       font-size: 0.95rem;
@@ -63,10 +61,10 @@
       color: #666;
       font-weight: 600;
       min-width: 40px;
+      display: inline-block;
     }
     .seed { color: #888; font-size: 0.85rem; }
 
-    /* Bracket styles */
     .bracket-section {
       background: white;
       border-radius: 12px;
@@ -74,9 +72,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.07);
       margin-bottom: 30px;
     }
-    .conference {
-      margin-bottom: 32px;
-    }
+    .conference { margin-bottom: 32px; }
     .conference h3 {
       margin: 0 0 16px 0;
       padding-bottom: 8px;
@@ -137,19 +133,9 @@
       margin-bottom: 12px;
       font-weight: 600;
     }
-    .later-rounds {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 10px;
-    }
-    .round-box {
-      background: #f8f9fa;
-      border-radius: 8px;
-      padding: 16px;
-      text-align: center;
-      color: #666;
-      font-size: 0.95rem;
+    .winner {
+      border: 2px solid #2e7d32 !important;
+      background: #e8f5e9 !important;
     }
     footer {
       text-align: center;
@@ -160,7 +146,6 @@
       border-top: 1px solid #ddd;
     }
     @media (max-width: 600px) {
-      .later-rounds { grid-template-columns: 1fr; }
       .teams { grid-template-columns: 1fr; text-align: center; }
       .vs { margin: 8px 0; }
     }
@@ -170,201 +155,109 @@
   <div style="text-align:center;">
     <span class="badge">TEST RUN • NFL PLAYOFFS</span>
   </div>
-  <h1>NFL Playoffs ATS Ownership Pool</h1>
-  <p class="subtitle">7 owners • 1 AFC + 1 NFC team each • Games decided against the spread</p>
+  <h1 id="title">Loading...</h1>
+  <p class="subtitle" id="subtitle"></p>
 
-  <div class="note">
-    <strong>Test rules:</strong> Each owner has one AFC and one NFC team. 
-    Every game is decided against the spread. The owner of the Super Bowl winner (ATS path) wins the test pool.<br><br>
-    <strong>Sample spreads</strong> below are realistic placeholders. In the real version we will lock official consensus numbers before each round.
-  </div>
+  <div class="note" id="note"></div>
 
   <h2>Owners & Teams</h2>
-  <div class="owners">
-    <div class="owner-card" style="border-top-color:#c8102e;">
-      <div class="owner-name">Alex</div>
-      <div class="team-row"><span><span class="conf">AFC</span> Buffalo Bills <span class="seed">(1)</span></span></div>
-      <div class="team-row"><span><span class="conf">NFC</span> Seattle Seahawks <span class="seed">(7)</span></span></div>
-    </div>
-    <div class="owner-card" style="border-top-color:#002244;">
-      <div class="owner-name">Jordan</div>
-      <div class="team-row"><span><span class="conf">AFC</span> Denver Broncos <span class="seed">(2)</span></span></div>
-      <div class="team-row"><span><span class="conf">NFC</span> Minnesota Vikings <span class="seed">(6)</span></span></div>
-    </div>
-    <div class="owner-card" style="border-top-color:#006778;">
-      <div class="owner-name">Taylor</div>
-      <div class="team-row"><span><span class="conf">AFC</span> Jacksonville Jaguars <span class="seed">(3)</span></span></div>
-      <div class="team-row"><span><span class="conf">NFC</span> Detroit Lions <span class="seed">(5)</span></span></div>
-    </div>
-    <div class="owner-card" style="border-top-color:#fb4f14;">
-      <div class="owner-name">Casey</div>
-      <div class="team-row"><span><span class="conf">AFC</span> Cincinnati Bengals <span class="seed">(4)</span></span></div>
-      <div class="team-row"><span><span class="conf">NFC</span> Carolina Panthers <span class="seed">(4)</span></span></div>
-    </div>
-    <div class="owner-card" style="border-top-color:#e31837;">
-      <div class="owner-name">Morgan</div>
-      <div class="team-row"><span><span class="conf">AFC</span> Kansas City Chiefs <span class="seed">(5)</span></span></div>
-      <div class="team-row"><span><span class="conf">NFC</span> New York Giants <span class="seed">(3)</span></span></div>
-    </div>
-    <div class="owner-card" style="border-top-color:#ffb612;">
-      <div class="owner-name">Riley</div>
-      <div class="team-row"><span><span class="conf">AFC</span> Pittsburgh Steelers <span class="seed">(6)</span></span></div>
-      <div class="team-row"><span><span class="conf">NFC</span> Chicago Bears <span class="seed">(2)</span></span></div>
-    </div>
-    <div class="owner-card" style="border-top-color:#69be28;">
-      <div class="owner-name">Quinn</div>
-      <div class="team-row"><span><span class="conf">AFC</span> New England Patriots <span class="seed">(7)</span></span></div>
-      <div class="team-row"><span><span class="conf">NFC</span> San Francisco 49ers <span class="seed">(1)</span></span></div>
-    </div>
-  </div>
+  <div class="owners" id="owners"></div>
 
-  <!-- BRACKET WITH SAMPLE SPREADS -->
-  <h2>Wild Card Round — Sample Spreads</h2>
-  <p style="color:#666; margin-bottom:16px;">
-    Sample spreads are shown in the dark blue pills. These are placeholders only.
-  </p>
-
-  <div class="bracket-section">
-    <!-- AFC -->
-    <div class="conference">
-      <h3>AFC</h3>
-      
-      <div class="bye-box">
-        Buffalo Bills (1) — Alex &nbsp;•&nbsp; BYE
-      </div>
-
-      <div class="matchup">
-        <div class="matchup-header">
-          <span>Wild Card</span>
-          <span class="spread">DEN -6.5</span>
-        </div>
-        <div class="teams">
-          <div class="team-box">
-            Denver Broncos (2)
-            <span class="owner">Jordan</span>
-          </div>
-          <div class="vs">vs</div>
-          <div class="team-box">
-            New England Patriots (7)
-            <span class="owner">Quinn</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="matchup">
-        <div class="matchup-header">
-          <span>Wild Card</span>
-          <span class="spread">JAX -3</span>
-        </div>
-        <div class="teams">
-          <div class="team-box">
-            Jacksonville Jaguars (3)
-            <span class="owner">Taylor</span>
-          </div>
-          <div class="vs">vs</div>
-          <div class="team-box">
-            Pittsburgh Steelers (6)
-            <span class="owner">Riley</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="matchup">
-        <div class="matchup-header">
-          <span>Wild Card</span>
-          <span class="spread">KC -1.5</span>
-        </div>
-        <div class="teams">
-          <div class="team-box">
-            Cincinnati Bengals (4)
-            <span class="owner">Casey</span>
-          </div>
-          <div class="vs">vs</div>
-          <div class="team-box">
-            Kansas City Chiefs (5)
-            <span class="owner">Morgan</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- NFC -->
-    <div class="conference">
-      <h3>NFC</h3>
-      
-      <div class="bye-box">
-        San Francisco 49ers (1) — Quinn &nbsp;•&nbsp; BYE
-      </div>
-
-      <div class="matchup">
-        <div class="matchup-header">
-          <span>Wild Card</span>
-          <span class="spread">CHI -4.5</span>
-        </div>
-        <div class="teams">
-          <div class="team-box">
-            Chicago Bears (2)
-            <span class="owner">Riley</span>
-          </div>
-          <div class="vs">vs</div>
-          <div class="team-box">
-            Seattle Seahawks (7)
-            <span class="owner">Alex</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="matchup">
-        <div class="matchup-header">
-          <span>Wild Card</span>
-          <span class="spread">MIN -2.5</span>
-        </div>
-        <div class="teams">
-          <div class="team-box">
-            New York Giants (3)
-            <span class="owner">Morgan</span>
-          </div>
-          <div class="vs">vs</div>
-          <div class="team-box">
-            Minnesota Vikings (6)
-            <span class="owner">Jordan</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="matchup">
-        <div class="matchup-header">
-          <span>Wild Card</span>
-          <span class="spread">DET -3.5</span>
-        </div>
-        <div class="teams">
-          <div class="team-box">
-            Carolina Panthers (4)
-            <span class="owner">Casey</span>
-          </div>
-          <div class="vs">vs</div>
-          <div class="team-box">
-            Detroit Lions (5)
-            <span class="owner">Taylor</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="later-rounds">
-      <div class="round-box">
-        <strong>Divisional Round</strong><br>
-        Winners + #1 seeds advance here
-      </div>
-      <div class="round-box">
-        <strong>Conference Championships + Super Bowl</strong>
-      </div>
-    </div>
-  </div>
+  <h2>Wild Card Round</h2>
+  <div class="bracket-section" id="bracket"></div>
 
   <footer>
     Test run for the March Madness ATS Ownership Pool<br>
-    Sample spreads only • Real consensus lines will be locked before each round
+    Data-driven • Update spreads & winners in data.json
   </footer>
+
+  <script>
+    async function loadData() {
+      try {
+        const response = await fetch('data.json?t=' + Date.now()); // cache bust
+        const data = await response.json();
+
+        // Header
+        document.getElementById('title').textContent = data.title;
+        document.getElementById('subtitle').textContent = data.subtitle;
+        document.getElementById('note').innerHTML = data.note;
+
+        // Owners
+        const ownersDiv = document.getElementById('owners');
+        ownersDiv.innerHTML = '';
+        data.owners.forEach(owner => {
+          const card = document.createElement('div');
+          card.className = 'owner-card';
+          card.style.borderTopColor = owner.color;
+          card.innerHTML = `
+            <div class="owner-name">${owner.name}</div>
+            ${owner.teams.map(t => `
+              <div class="team-row">
+                <span class="conf">${t.conference}</span> ${t.name} <span class="seed">(${t.seed})</span>
+              </div>
+            `).join('')}
+          `;
+          ownersDiv.appendChild(card);
+        });
+
+        // Bracket
+        const bracketDiv = document.getElementById('bracket');
+        bracketDiv.innerHTML = '';
+
+        const round = data.rounds[0]; // currently only Wild Card
+        round.conferences.forEach(conf => {
+          const confDiv = document.createElement('div');
+          confDiv.className = 'conference';
+
+          let html = `<h3>${conf.name}</h3>`;
+
+          // Bye
+          if (conf.bye) {
+            html += `
+              <div class="bye-box">
+                ${conf.bye.team} (${conf.bye.seed}) — ${conf.bye.owner} • BYE
+              </div>
+            `;
+          }
+
+          // Matchups
+          conf.matchups.forEach(m => {
+            const isWinner1 = m.winner === m.team1.name;
+            const isWinner2 = m.winner === m.team2.name;
+
+            html += `
+              <div class="matchup">
+                <div class="matchup-header">
+                  <span>Wild Card</span>
+                  <span class="spread">${m.spread}</span>
+                </div>
+                <div class="teams">
+                  <div class="team-box ${isWinner1 ? 'winner' : ''}">
+                    ${m.team1.name} (${m.team1.seed})
+                    <span class="owner">${m.team1.owner}</span>
+                  </div>
+                  <div class="vs">vs</div>
+                  <div class="team-box ${isWinner2 ? 'winner' : ''}">
+                    ${m.team2.name} (${m.team2.seed})
+                    <span class="owner">${m.team2.owner}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+
+          confDiv.innerHTML = html;
+          bracketDiv.appendChild(confDiv);
+        });
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById('title').textContent = 'Error loading data';
+        document.getElementById('note').textContent = 'Could not load data.json. Make sure the file exists and is committed.';
+      }
+    }
+
+    loadData();
+  </script>
 </body>
 </html>
