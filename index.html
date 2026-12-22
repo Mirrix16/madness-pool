@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>March Madness ATS Ownership Pool</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+      color: #222;
+    }
+    h1 { text-align: center; margin-bottom: 8px; }
+    .subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+    .owners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .owner-card {
+      background: white;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .owner-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .team {
+      font-size: 0.95rem;
+      padding: 3px 0;
+    }
+    .note {
+      background: #fff3cd;
+      border: 1px solid #ffecb5;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    footer {
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h1>March Madness ATS Ownership Pool</h1>
+  <p class="subtitle">16 owners • 1 team per region • Games decided against the spread</p>
+
+  <div class="note">
+    <strong>Status:</strong> Site is live. Team assignments and live bracket coming soon (after Selection Sunday).
+  </div>
+
+  <h2>Owners</h2>
+  <div class="owners" id="owners">
+    <!-- Placeholder cards – we will replace these with real owners later -->
+    <div class="owner-card">
+      <div class="owner-name">Owner 1</div>
+      <div class="team">East: TBD</div>
+      <div class="team">West: TBD</div>
+      <div class="team">South: TBD</div>
+      <div class="team">Midwest: TBD</div>
+    </div>
+    <div class="owner-card">
+      <div class="owner-name">Owner 2</div>
+      <div class="team">East: TBD</div>
+      <div class="team">West: TBD</div>
+      <div class="team">South: TBD</div>
+      <div class="team">Midwest: TBD</div>
+    </div>
+    <!-- Add more placeholder cards as needed -->
+  </div>
+
+  <h2>Current Bracket</h2>
+  <p style="color:#666;">Full interactive bracket will appear here once the field is set and games begin.</p>
+
+  <footer>
+    Updated manually after each round • Spreads taken from public consensus (Action Network / Covers)
+  </footer>
+</body>
+</html>
