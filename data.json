@@ -15,7 +15,7 @@
   "teams": [
     { "name": "Buffalo Bills", "conference": "AFC", "seed": 1, "currentOwner": "alex", "history": ["alex"] },
     { "name": "Denver Broncos", "conference": "AFC", "seed": 2, "currentOwner": "jordan", "history": ["jordan"] },
-    { "name": "Jacksonville Jaguars", "conference": "AFC", "seed": 3, "currentOwner": "taylor", "history": ["taylor"] },
+    { "name": "Jacksonville Jaguars", "conference": "AFC", "seed": 3, "currentOwner": "riley", "history": ["taylor"] },
     { "name": "Cincinnati Bengals", "conference": "AFC", "seed": 4, "currentOwner": "casey", "history": ["casey"] },
     { "name": "Kansas City Chiefs", "conference": "AFC", "seed": 5, "currentOwner": "morgan", "history": ["morgan"] },
     { "name": "Pittsburgh Steelers", "conference": "AFC", "seed": 6, "currentOwner": "riley", "history": ["riley"] },
