@@ -15,7 +15,7 @@
   "teams": [
     { "name": "Buffalo Bills", "conference": "AFC", "seed": 1, "currentOwner": "alex", "history": ["alex"] },
     { "name": "Denver Broncos", "conference": "AFC", "seed": 2, "currentOwner": "jordan", "history": ["jordan"] },
-    { "name": "Jacksonville Jaguars", "conference": "AFC", "seed": 3, "currentOwner": "riley", "history": ["taylor"] },
+    { "name": "Jacksonville Jaguars", "conference": "AFC", "seed": 3, "currentOwner": "taylor", "history": ["taylor"] },
     { "name": "Cincinnati Bengals", "conference": "AFC", "seed": 4, "currentOwner": "casey", "history": ["casey"] },
     { "name": "Kansas City Chiefs", "conference": "AFC", "seed": 5, "currentOwner": "morgan", "history": ["morgan"] },
     { "name": "Pittsburgh Steelers", "conference": "AFC", "seed": 6, "currentOwner": "riley", "history": ["riley"] },
@@ -52,11 +52,11 @@
               "team1": "Jacksonville Jaguars",
               "team2": "Pittsburgh Steelers",
               "spread": "JAX -3",
-              "score": "12-10",
-              "winner": "Jacksonville Jaguars",
-              "covered": true,
-              "ownershipTransferred": true,
-              "advancingOwner": "taylor"
+              "score": null,
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
             },
             {
               "id": "afc-wc-3",
@@ -102,6 +102,128 @@
               "team1": "Carolina Panthers",
               "team2": "Detroit Lions",
               "spread": "DET -3.5",
+              "score": null,
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Divisional",
+      "conferences": [
+        {
+          "name": "AFC",
+          "bye": null,
+          "matchups": [
+            {
+              "id": "afc-div-1",
+              "team1": "TBD",
+              "team2": "TBD",
+              "spread": null,
+              "score": null,
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
+            },
+            {
+              "id": "afc-div-2",
+              "team1": "TBD",
+              "team2": "TBD",
+              "spread": null,
+              "score": null,
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
+            }
+          ]
+        },
+        {
+          "name": "NFC",
+          "bye": null,
+          "matchups": [
+            {
+              "id": "nfc-div-1",
+              "team1": "TBD",
+              "team2": "TBD",
+              "spread": null,
+              "score": null,
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
+            },
+            {
+              "id": "nfc-div-2",
+              "team1": "TBD",
+              "team2": "TBD",
+              "spread": null,
+              "score": null,
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Conference Championships",
+      "conferences": [
+        {
+          "name": "AFC Championship",
+          "bye": null,
+          "matchups": [
+            {
+              "id": "afc-champ",
+              "team1": "TBD",
+              "team2": "TBD",
+              "spread": null,
+              "score": null,
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
+            }
+          ]
+        },
+        {
+          "name": "NFC Championship",
+          "bye": null,
+          "matchups": [
+            {
+              "id": "nfc-champ",
+              "team1": "TBD",
+              "team2": "TBD",
+              "spread": null,
+              "score": null,
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Super Bowl",
+      "conferences": [
+        {
+          "name": "Super Bowl LXI",
+          "bye": null,
+          "matchups": [
+            {
+              "id": "sb",
+              "team1": "TBD",
+              "team2": "TBD",
+              "spread": null,
               "score": null,
               "winner": null,
               "covered": null,
