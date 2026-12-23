@@ -76,7 +76,6 @@
       margin-bottom: 20px;
       overflow: hidden;
     }
-    details.round-block { margin-bottom: 20px; }
     summary {
       padding: 16px 20px;
       font-size: 1.15rem;
@@ -96,11 +95,33 @@
       color: #666;
       transition: transform 0.2s;
     }
-    details[open] summary::after {
-      transform: rotate(-180deg);
+    details[open] summary::after { transform: rotate(-180deg); }
+    .details-content { padding: 20px; }
+
+    .rules-content {
+      line-height: 1.6;
+      font-size: 0.95rem;
     }
-    .details-content {
-      padding: 20px;
+    .rules-content h3 {
+      margin: 18px 0 8px 0;
+      font-size: 1.05rem;
+    }
+    .rules-content ul { padding-left: 20px; }
+    .rules-content a { color: #1e88e5; }
+
+    .archive-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .archive-table th, .archive-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    .archive-table th {
+      background: #f8f9fa;
+      font-weight: 600;
     }
 
     .conference { margin-bottom: 24px; }
@@ -216,6 +237,102 @@
 
   <div class="note" id="note"></div>
 
+  <!-- RULES -->
+  <details>
+    <summary>Official Rules</summary>
+    <div class="details-content rules-content">
+      <h3>1. Ownership</h3>
+      <ul>
+        <li>7 owners. Each owner is randomly assigned one AFC team and one NFC team at the start.</li>
+        <li>Ownership can change during the tournament based on results against the spread.</li>
+      </ul>
+
+      <h3>2. How a team advances</h3>
+      <ul>
+        <li>Every playoff game is decided against the spread using the official line.</li>
+        <li><strong>If the straight-up winner covers the spread</strong> → the current owner of the winning team keeps the team and advances with it.</li>
+        <li><strong>If the straight-up winner fails to cover the spread</strong> → ownership of the winning team transfers to the owner of the losing team. That owner now advances with the winning team.</li>
+      </ul>
+
+      <h3>3. Official Spreads</h3>
+      <ul>
+        <li>Source: <a href="https://www.actionnetwork.com/nfl/odds" target="_blank" rel="noopener">Action Network</a></li>
+        <li>Line used: the <strong>Open</strong> spread for each matchup.</li>
+        <li>Once the Open line is posted by Action Network, it is the official number for the pool. No additional lock time is required.</li>
+      </ul>
+
+      <h3>4. Determining the winner</h3>
+      <ul>
+        <li>The owner who possesses the Super Bowl champion at the end of the tournament (after all ownership transfers) wins the pool.</li>
+      </ul>
+
+      <h3>5. Transparency & Disputes</h3>
+      <ul>
+        <li>All ownership, spreads, scores, and transfer results are published on this site.</li>
+        <li>The Locked Spreads Archive below permanently records every official spread used.</li>
+        <li>The commissioner has final authority on any disputes, based solely on the archived Open line and the final score.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- SPREADS ARCHIVE -->
+  <details>
+    <summary>Locked Spreads Archive</summary>
+    <div class="details-content">
+      <p style="margin-top:0; color:#555; font-size:0.92rem;">
+        Official Open lines used for this pool. These numbers are permanent once recorded.
+      </p>
+      <table class="archive-table">
+        <thead>
+          <tr>
+            <th>Round</th>
+            <th>Matchup</th>
+            <th>Open Spread</th>
+            <th>Recorded</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Wild Card</td>
+            <td>Denver Broncos vs New England Patriots</td>
+            <td>DEN -6.5</td>
+            <td>Sample</td>
+          </tr>
+          <tr>
+            <td>Wild Card</td>
+            <td>Jacksonville Jaguars vs Pittsburgh Steelers</td>
+            <td>JAX -3</td>
+            <td>Sample</td>
+          </tr>
+          <tr>
+            <td>Wild Card</td>
+            <td>Cincinnati Bengals vs Kansas City Chiefs</td>
+            <td>KC -1.5</td>
+            <td>Sample</td>
+          </tr>
+          <tr>
+            <td>Wild Card</td>
+            <td>Chicago Bears vs Seattle Seahawks</td>
+            <td>CHI -4.5</td>
+            <td>Sample</td>
+          </tr>
+          <tr>
+            <td>Wild Card</td>
+            <td>New York Giants vs Minnesota Vikings</td>
+            <td>MIN -2.5</td>
+            <td>Sample</td>
+          </tr>
+          <tr>
+            <td>Wild Card</td>
+            <td>Carolina Panthers vs Detroit Lions</td>
+            <td>DET -3.5</td>
+            <td>Sample</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
   <h2>Active Owners</h2>
   <div class="owners" id="activeOwners"></div>
 
@@ -250,7 +367,7 @@
         document.getElementById('note').innerHTML = data.note;
         document.getElementById('lastUpdated').textContent = data.lastUpdated ? `Last updated: ${data.lastUpdated}` : '';
 
-        // Eliminated teams (lost a game)
+        // Eliminated teams
         const eliminatedTeams = new Set();
         data.rounds.forEach(round => {
           round.conferences.forEach(conf => {
@@ -286,7 +403,6 @@
           card.style.borderTopColor = owner.color;
 
           let html = `<div class="owner-name">${owner.name}</div>`;
-
           html += `<div class="section-label">Current</div>`;
           if (currentTeams.length === 0) {
             html += `<div class="team-row eliminated">No teams remaining</div>`;
@@ -326,11 +442,10 @@
           elimSection.style.display = 'block';
         }
 
-        // ===== ROUNDS (collapsible) =====
+        // ===== ROUNDS =====
         const roundsDiv = document.getElementById('rounds');
         roundsDiv.innerHTML = '';
 
-        // Find the latest round that has any real matchups (not all TBD)
         let latestActiveIndex = 0;
         data.rounds.forEach((round, idx) => {
           const hasRealGames = round.conferences.some(conf => 
@@ -342,10 +457,7 @@
         data.rounds.forEach((round, idx) => {
           const details = document.createElement('details');
           details.className = 'round-block';
-          // Open the latest active round + any later ones by default
-          if (idx >= latestActiveIndex) {
-            details.open = true;
-          }
+          if (idx >= latestActiveIndex) details.open = true;
 
           let html = `<summary>${round.name}</summary><div class="details-content">`;
 
