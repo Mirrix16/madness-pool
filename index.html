@@ -62,6 +62,11 @@
       font-size: 0.95rem;
     }
     .team-row:last-child { border-bottom: none; }
+    .team-row.eliminated {
+      opacity: 0.45;
+      text-decoration: line-through;
+      color: #888;
+    }
     .conf {
       font-size: 0.8rem;
       color: #666;
@@ -196,6 +201,20 @@
         document.getElementById('note').innerHTML = data.note;
         document.getElementById('lastUpdated').textContent = data.lastUpdated ? `Last updated: ${data.lastUpdated}` : '';
 
+        // Collect all eliminated teams
+        const eliminated = new Set();
+        data.rounds.forEach(round => {
+          round.conferences.forEach(conf => {
+            conf.matchups.forEach(m => {
+              if (m.winner) {
+                // The team that is not the winner is eliminated
+                if (m.team1.name !== m.winner) eliminated.add(m.team1.name);
+                if (m.team2.name !== m.winner) eliminated.add(m.team2.name);
+              }
+            });
+          });
+        });
+
         // Owners
         const ownersDiv = document.getElementById('owners');
         ownersDiv.innerHTML = '';
@@ -203,18 +222,24 @@
           const card = document.createElement('div');
           card.className = 'owner-card';
           card.style.borderTopColor = owner.color;
-          card.innerHTML = `
-            <div class="owner-name">${owner.name}</div>
-            ${owner.teams.map(t => `
-              <div class="team-row">
+
+          let teamsHtml = owner.teams.map(t => {
+            const isOut = eliminated.has(t.name);
+            return `
+              <div class="team-row ${isOut ? 'eliminated' : ''}">
                 <span class="conf">${t.conference}</span> ${t.name} <span class="seed">(${t.seed})</span>
               </div>
-            `).join('')}
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="owner-name">${owner.name}</div>
+            ${teamsHtml}
           `;
           ownersDiv.appendChild(card);
         });
 
-        // Bracket - currently showing the first (Wild Card) round
+        // Bracket
         const bracketDiv = document.getElementById('bracket');
         bracketDiv.innerHTML = '';
 
