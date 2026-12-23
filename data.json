@@ -53,10 +53,10 @@
               "team2": "Pittsburgh Steelers",
               "spread": "JAX -3",
               "score": "12-10",
-              "winner": "Pittsburgh Steelers",
+              "winner": "Jacksonville Jaguars",
               "covered": true,
-              "ownershipTransferred": false,
-              "advancingOwner": "riley"
+              "ownershipTransferred": true,
+              "advancingOwner": "taylor"
             },
             {
               "id": "afc-wc-3",
