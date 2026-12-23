@@ -35,7 +35,7 @@
     }
     .owners {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
       margin-bottom: 40px;
     }
@@ -47,14 +47,34 @@
       border-top: 5px solid #ccc;
     }
     .owner-name { font-weight: 700; font-size: 1.15rem; margin-bottom: 10px; }
-    .team-row {
-      padding: 4px 0;
-      font-size: 0.92rem;
-      border-bottom: 1px solid #f0f0f0;
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #888;
+      margin: 10px 0 4px 0;
     }
-    .team-row:last-child { border-bottom: none; }
-    .team-row.eliminated { opacity: 0.45; text-decoration: line-through; color: #888; }
-    .conf { font-size: 0.78rem; color: #666; font-weight: 600; min-width: 36px; display: inline-block; }
+    .team-row {
+      padding: 3px 0;
+      font-size: 0.92rem;
+    }
+    .team-row.eliminated {
+      opacity: 0.45;
+      text-decoration: line-through;
+      color: #888;
+    }
+    .team-row.history {
+      color: #666;
+      font-size: 0.88rem;
+    }
+    .conf {
+      font-size: 0.78rem;
+      color: #666;
+      font-weight: 600;
+      min-width: 36px;
+      display: inline-block;
+    }
 
     .bracket-section {
       background: white;
@@ -170,7 +190,7 @@
 
   <div class="note" id="note"></div>
 
-  <h2>Current Owners</h2>
+  <h2>Owners & Rosters</h2>
   <div class="owners" id="owners"></div>
 
   <h2 id="roundTitle">Current Round</h2>
@@ -187,7 +207,6 @@
         const res = await fetch('data.json?t=' + Date.now());
         const data = await res.json();
 
-        // Helpers
         const ownerMap = {};
         data.owners.forEach(o => ownerMap[o.id] = o);
 
@@ -199,7 +218,7 @@
         document.getElementById('note').innerHTML = data.note;
         document.getElementById('lastUpdated').textContent = data.lastUpdated ? `Last updated: ${data.lastUpdated}` : '';
 
-        // Build set of eliminated teams
+        // Eliminated teams
         const eliminated = new Set();
         data.rounds.forEach(round => {
           round.conferences.forEach(conf => {
@@ -212,20 +231,31 @@
           });
         });
 
-        // Current Owners section
+        // ===== OWNERS SECTION WITH HISTORY =====
         const ownersDiv = document.getElementById('owners');
         ownersDiv.innerHTML = '';
+
         data.owners.forEach(owner => {
-          const ownedTeams = data.teams.filter(t => t.currentOwner === owner.id);
+          // Current teams this owner holds
+          const currentTeams = data.teams.filter(t => t.currentOwner === owner.id);
+
+          // Historical teams (appeared in this owner's history at some point)
+          const historicalTeams = data.teams.filter(t => 
+            t.history.includes(owner.id) && t.currentOwner !== owner.id
+          );
+
           const card = document.createElement('div');
           card.className = 'owner-card';
           card.style.borderTopColor = owner.color;
 
           let html = `<div class="owner-name">${owner.name}</div>`;
-          if (ownedTeams.length === 0) {
+
+          // Current
+          html += `<div class="section-label">Current</div>`;
+          if (currentTeams.length === 0) {
             html += `<div class="team-row eliminated">No teams remaining</div>`;
           } else {
-            ownedTeams.forEach(t => {
+            currentTeams.forEach(t => {
               const isOut = eliminated.has(t.name);
               html += `
                 <div class="team-row ${isOut ? 'eliminated' : ''}">
@@ -234,11 +264,24 @@
               `;
             });
           }
+
+          // History (teams they previously owned)
+          if (historicalTeams.length > 0) {
+            html += `<div class="section-label">Previously Owned</div>`;
+            historicalTeams.forEach(t => {
+              html += `
+                <div class="team-row history">
+                  <span class="conf">${t.conference}</span> ${t.name}
+                </div>
+              `;
+            });
+          }
+
           card.innerHTML = html;
           ownersDiv.appendChild(card);
         });
 
-        // Bracket
+        // ===== BRACKET =====
         const bracketDiv = document.getElementById('bracket');
         bracketDiv.innerHTML = '';
         const round = data.rounds[0];
