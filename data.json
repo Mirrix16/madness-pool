@@ -52,11 +52,11 @@
               "team1": "Jacksonville Jaguars",
               "team2": "Pittsburgh Steelers",
               "spread": "JAX -3",
-              "score": null,
-              "winner": null,
-              "covered": null,
-              "ownershipTransferred": null,
-              "advancingOwner": null
+              "score": "12-10",
+              "winner": "Pittsburgh Steelers",
+              "covered": true,
+              "ownershipTransferred": false,
+              "advancingOwner": "riley"
             },
             {
               "id": "afc-wc-3",
