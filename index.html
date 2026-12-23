@@ -33,11 +33,13 @@
       margin-bottom: 28px;
       line-height: 1.5;
     }
+
+    /* Owners */
     .owners {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
-      margin-bottom: 40px;
+      margin-bottom: 16px;
     }
     .owner-card {
       background: white;
@@ -66,20 +68,42 @@
       display: inline-block;
     }
 
-    .round-block {
+    /* Collapsible sections */
+    details {
       background: white;
       border-radius: 12px;
-      padding: 24px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-      margin-bottom: 28px;
+      margin-bottom: 20px;
+      overflow: hidden;
     }
-    .round-title {
-      margin: 0 0 18px 0;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #eee;
-      font-size: 1.3rem;
+    details.round-block { margin-bottom: 20px; }
+    summary {
+      padding: 16px 20px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8f9fa;
+      border-bottom: 1px solid #eee;
     }
-    .conference { margin-bottom: 28px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "▾";
+      font-size: 1.1rem;
+      color: #666;
+      transition: transform 0.2s;
+    }
+    details[open] summary::after {
+      transform: rotate(-180deg);
+    }
+    .details-content {
+      padding: 20px;
+    }
+
+    .conference { margin-bottom: 24px; }
     .conference:last-child { margin-bottom: 0; }
     .conference h3 {
       margin: 0 0 12px 0;
@@ -192,8 +216,15 @@
 
   <div class="note" id="note"></div>
 
-  <h2>Owners & Rosters</h2>
-  <div class="owners" id="owners"></div>
+  <h2>Active Owners</h2>
+  <div class="owners" id="activeOwners"></div>
+
+  <details id="eliminatedSection" style="display:none; margin-bottom: 28px;">
+    <summary>Eliminated Owners</summary>
+    <div class="details-content">
+      <div class="owners" id="eliminatedOwners"></div>
+    </div>
+  </details>
 
   <div id="rounds"></div>
 
@@ -219,28 +250,36 @@
         document.getElementById('note').innerHTML = data.note;
         document.getElementById('lastUpdated').textContent = data.lastUpdated ? `Last updated: ${data.lastUpdated}` : '';
 
-        // Eliminated teams
-        const eliminated = new Set();
+        // Eliminated teams (lost a game)
+        const eliminatedTeams = new Set();
         data.rounds.forEach(round => {
           round.conferences.forEach(conf => {
             conf.matchups.forEach(m => {
               if (m.winner && m.team1 !== "TBD" && m.team2 !== "TBD") {
                 const loser = m.team1 === m.winner ? m.team2 : m.team1;
-                eliminated.add(loser);
+                eliminatedTeams.add(loser);
               }
             });
           });
         });
 
-        // ===== OWNERS SECTION =====
-        const ownersDiv = document.getElementById('owners');
-        ownersDiv.innerHTML = '';
+        // ===== OWNERS =====
+        const activeDiv = document.getElementById('activeOwners');
+        const elimDiv = document.getElementById('eliminatedOwners');
+        const elimSection = document.getElementById('eliminatedSection');
+        activeDiv.innerHTML = '';
+        elimDiv.innerHTML = '';
+
+        let hasEliminatedOwners = false;
 
         data.owners.forEach(owner => {
           const currentTeams = data.teams.filter(t => t.currentOwner === owner.id);
+          const livingTeams = currentTeams.filter(t => !eliminatedTeams.has(t.name));
           const historicalTeams = data.teams.filter(t => 
             t.history.includes(owner.id) && t.currentOwner !== owner.id
           );
+
+          const isEliminated = livingTeams.length === 0;
 
           const card = document.createElement('div');
           card.className = 'owner-card';
@@ -253,7 +292,7 @@
             html += `<div class="team-row eliminated">No teams remaining</div>`;
           } else {
             currentTeams.forEach(t => {
-              const isOut = eliminated.has(t.name);
+              const isOut = eliminatedTeams.has(t.name);
               html += `
                 <div class="team-row ${isOut ? 'eliminated' : ''}">
                   <span class="conf">${t.conference}</span> ${t.name} (${t.seed})
@@ -274,18 +313,41 @@
           }
 
           card.innerHTML = html;
-          ownersDiv.appendChild(card);
+
+          if (isEliminated) {
+            hasEliminatedOwners = true;
+            elimDiv.appendChild(card);
+          } else {
+            activeDiv.appendChild(card);
+          }
         });
 
-        // ===== ALL ROUNDS =====
+        if (hasEliminatedOwners) {
+          elimSection.style.display = 'block';
+        }
+
+        // ===== ROUNDS (collapsible) =====
         const roundsDiv = document.getElementById('rounds');
         roundsDiv.innerHTML = '';
 
-        data.rounds.forEach(round => {
-          const roundBlock = document.createElement('div');
-          roundBlock.className = 'round-block';
+        // Find the latest round that has any real matchups (not all TBD)
+        let latestActiveIndex = 0;
+        data.rounds.forEach((round, idx) => {
+          const hasRealGames = round.conferences.some(conf => 
+            conf.matchups.some(m => m.team1 !== "TBD")
+          );
+          if (hasRealGames) latestActiveIndex = idx;
+        });
 
-          let html = `<h2 class="round-title">${round.name}</h2>`;
+        data.rounds.forEach((round, idx) => {
+          const details = document.createElement('details');
+          details.className = 'round-block';
+          // Open the latest active round + any later ones by default
+          if (idx >= latestActiveIndex) {
+            details.open = true;
+          }
+
+          let html = `<summary>${round.name}</summary><div class="details-content">`;
 
           round.conferences.forEach(conf => {
             html += `<div class="conference"><h3>${conf.name}</h3>`;
@@ -337,8 +399,8 @@
 
               const team1Display = isTBD ? "TBD" : `${m.team1}${t1 ? ` (${t1.seed})` : ''}`;
               const team2Display = isTBD ? "TBD" : `${m.team2}${t2 ? ` (${t2.seed})` : ''}`;
-              const owner1Display = o1 ? o1.name : (isTBD ? '' : m.team1);
-              const owner2Display = o2 ? o2.name : (isTBD ? '' : m.team2);
+              const owner1Display = o1 ? o1.name : '';
+              const owner2Display = o2 ? o2.name : '';
 
               html += `
                 <div class="matchup">
@@ -365,8 +427,9 @@
             html += `</div>`;
           });
 
-          roundBlock.innerHTML = html;
-          roundsDiv.appendChild(roundBlock);
+          html += `</div>`;
+          details.innerHTML = html;
+          roundsDiv.appendChild(details);
         });
 
       } catch (err) {
