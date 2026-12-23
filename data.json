@@ -1,65 +1,32 @@
 {
   "title": "NFL Playoffs ATS Ownership Pool",
-  "subtitle": "7 owners • 1 AFC + 1 NFC team each • Games decided against the spread",
-  "note": "Test run using the NFL playoffs. Every game is decided against the spread. The owner of the Super Bowl champion (ATS path) wins.<br><br><strong>Spreads:</strong> Sample numbers only for now. Real consensus lines will be locked before each round.",
+  "subtitle": "7 owners • 1 AFC + 1 NFC team each • Ownership can transfer on a failed cover",
+  "note": "Rule: If the straight-up winner covers the spread, its current owner keeps the team. If the winner fails to cover, ownership of the winning team transfers to the owner of the losing team.<br><br>Sample data only — real spreads and results will be locked in as games are played.",
   "lastUpdated": "Dec 23, 2026",
   "owners": [
-    {
-      "name": "Alex",
-      "color": "#c8102e",
-      "teams": [
-        { "conference": "AFC", "name": "Buffalo Bills", "seed": 1 },
-        { "conference": "NFC", "name": "Seattle Seahawks", "seed": 7 }
-      ]
-    },
-    {
-      "name": "Jordan",
-      "color": "#002244",
-      "teams": [
-        { "conference": "AFC", "name": "Denver Broncos", "seed": 2 },
-        { "conference": "NFC", "name": "Minnesota Vikings", "seed": 6 }
-      ]
-    },
-    {
-      "name": "Taylor",
-      "color": "#006778",
-      "teams": [
-        { "conference": "AFC", "name": "Jacksonville Jaguars", "seed": 3 },
-        { "conference": "NFC", "name": "Detroit Lions", "seed": 5 }
-      ]
-    },
-    {
-      "name": "Casey",
-      "color": "#fb4f14",
-      "teams": [
-        { "conference": "AFC", "name": "Cincinnati Bengals", "seed": 4 },
-        { "conference": "NFC", "name": "Carolina Panthers", "seed": 4 }
-      ]
-    },
-    {
-      "name": "Morgan",
-      "color": "#e31837",
-      "teams": [
-        { "conference": "AFC", "name": "Kansas City Chiefs", "seed": 5 },
-        { "conference": "NFC", "name": "New York Giants", "seed": 3 }
-      ]
-    },
-    {
-      "name": "Riley",
-      "color": "#ffb612",
-      "teams": [
-        { "conference": "AFC", "name": "Pittsburgh Steelers", "seed": 6 },
-        { "conference": "NFC", "name": "Chicago Bears", "seed": 2 }
-      ]
-    },
-    {
-      "name": "Quinn",
-      "color": "#69be28",
-      "teams": [
-        { "conference": "AFC", "name": "New England Patriots", "seed": 7 },
-        { "conference": "NFC", "name": "San Francisco 49ers", "seed": 1 }
-      ]
-    }
+    { "id": "alex", "name": "Alex", "color": "#c8102e" },
+    { "id": "jordan", "name": "Jordan", "color": "#002244" },
+    { "id": "taylor", "name": "Taylor", "color": "#006778" },
+    { "id": "casey", "name": "Casey", "color": "#fb4f14" },
+    { "id": "morgan", "name": "Morgan", "color": "#e31837" },
+    { "id": "riley", "name": "Riley", "color": "#ffb612" },
+    { "id": "quinn", "name": "Quinn", "color": "#69be28" }
+  ],
+  "teams": [
+    { "name": "Buffalo Bills", "conference": "AFC", "seed": 1, "currentOwner": "alex", "history": ["alex"] },
+    { "name": "Denver Broncos", "conference": "AFC", "seed": 2, "currentOwner": "jordan", "history": ["jordan"] },
+    { "name": "Jacksonville Jaguars", "conference": "AFC", "seed": 3, "currentOwner": "taylor", "history": ["taylor"] },
+    { "name": "Cincinnati Bengals", "conference": "AFC", "seed": 4, "currentOwner": "casey", "history": ["casey"] },
+    { "name": "Kansas City Chiefs", "conference": "AFC", "seed": 5, "currentOwner": "morgan", "history": ["morgan"] },
+    { "name": "Pittsburgh Steelers", "conference": "AFC", "seed": 6, "currentOwner": "riley", "history": ["riley"] },
+    { "name": "New England Patriots", "conference": "AFC", "seed": 7, "currentOwner": "quinn", "history": ["quinn"] },
+    { "name": "San Francisco 49ers", "conference": "NFC", "seed": 1, "currentOwner": "quinn", "history": ["quinn"] },
+    { "name": "Chicago Bears", "conference": "NFC", "seed": 2, "currentOwner": "riley", "history": ["riley"] },
+    { "name": "New York Giants", "conference": "NFC", "seed": 3, "currentOwner": "morgan", "history": ["morgan"] },
+    { "name": "Carolina Panthers", "conference": "NFC", "seed": 4, "currentOwner": "casey", "history": ["casey"] },
+    { "name": "Detroit Lions", "conference": "NFC", "seed": 5, "currentOwner": "taylor", "history": ["taylor"] },
+    { "name": "Minnesota Vikings", "conference": "NFC", "seed": 6, "currentOwner": "jordan", "history": ["jordan"] },
+    { "name": "Seattle Seahawks", "conference": "NFC", "seed": 7, "currentOwner": "alex", "history": ["alex"] }
   ],
   "rounds": [
     {
@@ -67,69 +34,79 @@
       "conferences": [
         {
           "name": "AFC",
-          "bye": {
-            "team": "Buffalo Bills",
-            "seed": 1,
-            "owner": "Alex"
-          },
+          "bye": { "team": "Buffalo Bills", "owner": "alex" },
           "matchups": [
             {
               "id": "afc-wc-1",
-              "team1": { "name": "Denver Broncos", "seed": 2, "owner": "Jordan" },
-              "team2": { "name": "New England Patriots", "seed": 7, "owner": "Quinn" },
+              "team1": "Denver Broncos",
+              "team2": "New England Patriots",
               "spread": "DEN -6.5",
               "score": null,
-              "winner": null
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
             },
             {
               "id": "afc-wc-2",
-              "team1": { "name": "Jacksonville Jaguars", "seed": 3, "owner": "Taylor" },
-              "team2": { "name": "Pittsburgh Steelers", "seed": 6, "owner": "Riley" },
+              "team1": "Jacksonville Jaguars",
+              "team2": "Pittsburgh Steelers",
               "spread": "JAX -3",
-              "score": "12-10",
-              "winner": "Pittsburgh Steelers"
+              "score": null,
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
             },
             {
               "id": "afc-wc-3",
-              "team1": { "name": "Cincinnati Bengals", "seed": 4, "owner": "Casey" },
-              "team2": { "name": "Kansas City Chiefs", "seed": 5, "owner": "Morgan" },
+              "team1": "Cincinnati Bengals",
+              "team2": "Kansas City Chiefs",
               "spread": "KC -1.5",
               "score": null,
-              "winner": null
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
             }
           ]
         },
         {
           "name": "NFC",
-          "bye": {
-            "team": "San Francisco 49ers",
-            "seed": 1,
-            "owner": "Quinn"
-          },
+          "bye": { "team": "San Francisco 49ers", "owner": "quinn" },
           "matchups": [
             {
               "id": "nfc-wc-1",
-              "team1": { "name": "Chicago Bears", "seed": 2, "owner": "Riley" },
-              "team2": { "name": "Seattle Seahawks", "seed": 7, "owner": "Alex" },
+              "team1": "Chicago Bears",
+              "team2": "Seattle Seahawks",
               "spread": "CHI -4.5",
               "score": null,
-              "winner": null
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
             },
             {
               "id": "nfc-wc-2",
-              "team1": { "name": "New York Giants", "seed": 3, "owner": "Morgan" },
-              "team2": { "name": "Minnesota Vikings", "seed": 6, "owner": "Jordan" },
+              "team1": "New York Giants",
+              "team2": "Minnesota Vikings",
               "spread": "MIN -2.5",
               "score": null,
-              "winner": null
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
             },
             {
               "id": "nfc-wc-3",
-              "team1": { "name": "Carolina Panthers", "seed": 4, "owner": "Casey" },
-              "team2": { "name": "Detroit Lions", "seed": 5, "owner": "Taylor" },
+              "team1": "Carolina Panthers",
+              "team2": "Detroit Lions",
               "spread": "DET -3.5",
               "score": null,
-              "winner": null
+              "winner": null,
+              "covered": null,
+              "ownershipTransferred": null,
+              "advancingOwner": null
             }
           ]
         }
