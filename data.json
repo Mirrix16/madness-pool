@@ -78,6 +78,7 @@
               "team1": { "name": "Denver Broncos", "seed": 2, "owner": "Jordan" },
               "team2": { "name": "New England Patriots", "seed": 7, "owner": "Quinn" },
               "spread": "DEN -6.5",
+              "score": null,
               "winner": null
             },
             {
@@ -85,13 +86,15 @@
               "team1": { "name": "Jacksonville Jaguars", "seed": 3, "owner": "Taylor" },
               "team2": { "name": "Pittsburgh Steelers", "seed": 6, "owner": "Riley" },
               "spread": "JAX -3",
-              "winner": "Pittsburgh Steelers"
+              "score": null,
+              "winner": null
             },
             {
               "id": "afc-wc-3",
               "team1": { "name": "Cincinnati Bengals", "seed": 4, "owner": "Casey" },
               "team2": { "name": "Kansas City Chiefs", "seed": 5, "owner": "Morgan" },
               "spread": "KC -1.5",
+              "score": null,
               "winner": null
             }
           ]
@@ -109,6 +112,7 @@
               "team1": { "name": "Chicago Bears", "seed": 2, "owner": "Riley" },
               "team2": { "name": "Seattle Seahawks", "seed": 7, "owner": "Alex" },
               "spread": "CHI -4.5",
+              "score": null,
               "winner": null
             },
             {
@@ -116,6 +120,7 @@
               "team1": { "name": "New York Giants", "seed": 3, "owner": "Morgan" },
               "team2": { "name": "Minnesota Vikings", "seed": 6, "owner": "Jordan" },
               "spread": "MIN -2.5",
+              "score": null,
               "winner": null
             },
             {
@@ -123,6 +128,7 @@
               "team1": { "name": "Carolina Panthers", "seed": 4, "owner": "Casey" },
               "team2": { "name": "Detroit Lions", "seed": 5, "owner": "Taylor" },
               "spread": "DET -3.5",
+              "score": null,
               "winner": null
             }
           ]
