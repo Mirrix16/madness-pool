@@ -85,7 +85,7 @@
               "team1": { "name": "Jacksonville Jaguars", "seed": 3, "owner": "Taylor" },
               "team2": { "name": "Pittsburgh Steelers", "seed": 6, "owner": "Riley" },
               "spread": "JAX -3",
-              "winner": null
+              "winner": "Pittsburgh Steelers"
             },
             {
               "id": "afc-wc-3",
