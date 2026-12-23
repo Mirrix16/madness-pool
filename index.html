@@ -55,19 +55,9 @@
       color: #888;
       margin: 10px 0 4px 0;
     }
-    .team-row {
-      padding: 3px 0;
-      font-size: 0.92rem;
-    }
-    .team-row.eliminated {
-      opacity: 0.45;
-      text-decoration: line-through;
-      color: #888;
-    }
-    .team-row.history {
-      color: #666;
-      font-size: 0.88rem;
-    }
+    .team-row { padding: 3px 0; font-size: 0.92rem; }
+    .team-row.eliminated { opacity: 0.45; text-decoration: line-through; color: #888; }
+    .team-row.history { color: #666; font-size: 0.88rem; }
     .conf {
       font-size: 0.78rem;
       color: #666;
@@ -76,24 +66,31 @@
       display: inline-block;
     }
 
-    .bracket-section {
+    .round-block {
       background: white;
       border-radius: 12px;
       padding: 24px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
-    .conference { margin-bottom: 32px; }
-    .conference h3 {
-      margin: 0 0 14px 0;
-      padding-bottom: 8px;
+    .round-title {
+      margin: 0 0 18px 0;
+      padding-bottom: 10px;
       border-bottom: 2px solid #eee;
+      font-size: 1.3rem;
+    }
+    .conference { margin-bottom: 28px; }
+    .conference:last-child { margin-bottom: 0; }
+    .conference h3 {
+      margin: 0 0 12px 0;
+      font-size: 1.05rem;
+      color: #333;
     }
     .matchup {
       background: #f8f9fa;
       border-radius: 8px;
       padding: 14px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .matchup-header {
       display: flex;
@@ -117,6 +114,7 @@
     .score { background: #2e7d32; }
     .transfer { background: #c62828; }
     .kept { background: #2e7d32; }
+    .tbd { background: #9e9e9e; }
 
     .teams {
       display: grid;
@@ -146,6 +144,10 @@
       opacity: 0.45;
       text-decoration: line-through;
       background: #f5f5f5;
+    }
+    .team-box.tbd-team {
+      color: #999;
+      font-style: italic;
     }
     .vs { font-weight: 700; color: #888; font-size: 0.9rem; }
     .bye-box {
@@ -193,8 +195,7 @@
   <h2>Owners & Rosters</h2>
   <div class="owners" id="owners"></div>
 
-  <h2 id="roundTitle">Current Round</h2>
-  <div class="bracket-section" id="bracket"></div>
+  <div id="rounds"></div>
 
   <footer>
     Ownership transfers when the winner fails to cover<br>
@@ -223,7 +224,7 @@
         data.rounds.forEach(round => {
           round.conferences.forEach(conf => {
             conf.matchups.forEach(m => {
-              if (m.winner) {
+              if (m.winner && m.team1 !== "TBD" && m.team2 !== "TBD") {
                 const loser = m.team1 === m.winner ? m.team2 : m.team1;
                 eliminated.add(loser);
               }
@@ -231,15 +232,12 @@
           });
         });
 
-        // ===== OWNERS SECTION WITH HISTORY =====
+        // ===== OWNERS SECTION =====
         const ownersDiv = document.getElementById('owners');
         ownersDiv.innerHTML = '';
 
         data.owners.forEach(owner => {
-          // Current teams this owner holds
           const currentTeams = data.teams.filter(t => t.currentOwner === owner.id);
-
-          // Historical teams (appeared in this owner's history at some point)
           const historicalTeams = data.teams.filter(t => 
             t.history.includes(owner.id) && t.currentOwner !== owner.id
           );
@@ -250,7 +248,6 @@
 
           let html = `<div class="owner-name">${owner.name}</div>`;
 
-          // Current
           html += `<div class="section-label">Current</div>`;
           if (currentTeams.length === 0) {
             html += `<div class="team-row eliminated">No teams remaining</div>`;
@@ -265,7 +262,6 @@
             });
           }
 
-          // History (teams they previously owned)
           if (historicalTeams.length > 0) {
             html += `<div class="section-label">Previously Owned</div>`;
             historicalTeams.forEach(t => {
@@ -281,80 +277,96 @@
           ownersDiv.appendChild(card);
         });
 
-        // ===== BRACKET =====
-        const bracketDiv = document.getElementById('bracket');
-        bracketDiv.innerHTML = '';
-        const round = data.rounds[0];
-        document.getElementById('roundTitle').textContent = round.name + ' Round';
+        // ===== ALL ROUNDS =====
+        const roundsDiv = document.getElementById('rounds');
+        roundsDiv.innerHTML = '';
 
-        round.conferences.forEach(conf => {
-          const confDiv = document.createElement('div');
-          confDiv.className = 'conference';
-          let html = `<h3>${conf.name}</h3>`;
+        data.rounds.forEach(round => {
+          const roundBlock = document.createElement('div');
+          roundBlock.className = 'round-block';
 
-          if (conf.bye) {
-            const byeOwner = ownerMap[conf.bye.owner];
-            html += `
-              <div class="bye-box">
-                ${conf.bye.team} — ${byeOwner ? byeOwner.name : conf.bye.owner} • BYE
-              </div>
-            `;
-          }
+          let html = `<h2 class="round-title">${round.name}</h2>`;
 
-          conf.matchups.forEach(m => {
-            const t1 = teamMap[m.team1];
-            const t2 = teamMap[m.team2];
-            const o1 = ownerMap[t1.currentOwner];
-            const o2 = ownerMap[t2.currentOwner];
+          round.conferences.forEach(conf => {
+            html += `<div class="conference"><h3>${conf.name}</h3>`;
 
-            const hasResult = m.winner !== null;
-            const isWinner1 = hasResult && m.winner === m.team1;
-            const isWinner2 = hasResult && m.winner === m.team2;
-
-            let statusPills = `<span class="pill spread">${m.spread || 'TBD'}</span>`;
-            if (m.score) statusPills += ` <span class="pill score">${m.score}</span>`;
-            if (hasResult) {
-              if (m.ownershipTransferred) {
-                statusPills += ` <span class="pill transfer">Ownership Transferred</span>`;
-              } else {
-                statusPills += ` <span class="pill kept">Owner Kept</span>`;
-              }
+            if (conf.bye) {
+              const byeOwner = ownerMap[conf.bye.owner];
+              html += `
+                <div class="bye-box">
+                  ${conf.bye.team} — ${byeOwner ? byeOwner.name : conf.bye.owner} • BYE
+                </div>
+              `;
             }
 
-            let resultNote = '';
-            if (hasResult) {
-              const winnerOwner = ownerMap[m.advancingOwner];
-              if (m.ownershipTransferred) {
-                resultNote = `<div class="result-note">Winner failed to cover → ownership transferred to <strong>${winnerOwner ? winnerOwner.name : m.advancingOwner}</strong></div>`;
-              } else {
-                resultNote = `<div class="result-note">Winner covered → <strong>${winnerOwner ? winnerOwner.name : m.advancingOwner}</strong> keeps the team</div>`;
-              }
-            }
+            conf.matchups.forEach(m => {
+              const isTBD = m.team1 === "TBD" || m.team2 === "TBD";
+              const t1 = teamMap[m.team1];
+              const t2 = teamMap[m.team2];
+              const o1 = t1 ? ownerMap[t1.currentOwner] : null;
+              const o2 = t2 ? ownerMap[t2.currentOwner] : null;
 
-            html += `
-              <div class="matchup">
-                <div class="matchup-header">
-                  <span>${round.name}</span>
-                  <div>${statusPills}</div>
-                </div>
-                <div class="teams">
-                  <div class="team-box ${isWinner1 ? 'winner' : ''} ${hasResult && !isWinner1 ? 'loser' : ''}">
-                    ${m.team1} (${t1.seed})
-                    <span class="owner">${o1 ? o1.name : t1.currentOwner}</span>
+              const hasResult = m.winner !== null && !isTBD;
+              const isWinner1 = hasResult && m.winner === m.team1;
+              const isWinner2 = hasResult && m.winner === m.team2;
+
+              let statusPills = '';
+              if (m.spread) {
+                statusPills += `<span class="pill spread">${m.spread}</span>`;
+              } else {
+                statusPills += `<span class="pill tbd">Spread TBD</span>`;
+              }
+              if (m.score) statusPills += ` <span class="pill score">${m.score}</span>`;
+              if (hasResult) {
+                if (m.ownershipTransferred) {
+                  statusPills += ` <span class="pill transfer">Ownership Transferred</span>`;
+                } else {
+                  statusPills += ` <span class="pill kept">Owner Kept</span>`;
+                }
+              }
+
+              let resultNote = '';
+              if (hasResult) {
+                const winnerOwner = ownerMap[m.advancingOwner];
+                if (m.ownershipTransferred) {
+                  resultNote = `<div class="result-note">Winner failed to cover → ownership transferred to <strong>${winnerOwner ? winnerOwner.name : m.advancingOwner}</strong></div>`;
+                } else {
+                  resultNote = `<div class="result-note">Winner covered → <strong>${winnerOwner ? winnerOwner.name : m.advancingOwner}</strong> keeps the team</div>`;
+                }
+              }
+
+              const team1Display = isTBD ? "TBD" : `${m.team1}${t1 ? ` (${t1.seed})` : ''}`;
+              const team2Display = isTBD ? "TBD" : `${m.team2}${t2 ? ` (${t2.seed})` : ''}`;
+              const owner1Display = o1 ? o1.name : (isTBD ? '' : m.team1);
+              const owner2Display = o2 ? o2.name : (isTBD ? '' : m.team2);
+
+              html += `
+                <div class="matchup">
+                  <div class="matchup-header">
+                    <span>${round.name}</span>
+                    <div>${statusPills}</div>
                   </div>
-                  <div class="vs">vs</div>
-                  <div class="team-box ${isWinner2 ? 'winner' : ''} ${hasResult && !isWinner2 ? 'loser' : ''}">
-                    ${m.team2} (${t2.seed})
-                    <span class="owner">${o2 ? o2.name : t2.currentOwner}</span>
+                  <div class="teams">
+                    <div class="team-box ${isWinner1 ? 'winner' : ''} ${hasResult && !isWinner1 ? 'loser' : ''} ${isTBD ? 'tbd-team' : ''}">
+                      ${team1Display}
+                      ${owner1Display ? `<span class="owner">${owner1Display}</span>` : ''}
+                    </div>
+                    <div class="vs">vs</div>
+                    <div class="team-box ${isWinner2 ? 'winner' : ''} ${hasResult && !isWinner2 ? 'loser' : ''} ${isTBD ? 'tbd-team' : ''}">
+                      ${team2Display}
+                      ${owner2Display ? `<span class="owner">${owner2Display}</span>` : ''}
+                    </div>
                   </div>
+                  ${resultNote}
                 </div>
-                ${resultNote}
-              </div>
-            `;
+              `;
+            });
+
+            html += `</div>`;
           });
 
-          confDiv.innerHTML = html;
-          bracketDiv.appendChild(confDiv);
+          roundBlock.innerHTML = html;
+          roundsDiv.appendChild(roundBlock);
         });
 
       } catch (err) {
